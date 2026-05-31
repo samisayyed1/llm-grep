@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1b26"/>
+      <stop offset="100%" stop-color="#13141d"/>
+    </linearGradient>
+    <style>
+      .prompt { fill: #7aa2f7; }
+      .cmd    { fill: #e0e0e0; }
+      .ok     { fill: #9ece6a; }
+      .info   { fill: #c0caf5; }
+      .score  { fill: #7dcfff; }
+      .path   { fill: #bb9af7; }
+      .dim    { fill: #565f89; }
+      .quote  { fill: #e0af68; }
+      .cursor { fill: #c0caf5; }
+      .title  { fill: #c0caf5; font-weight: bold; }
+      .header { fill: #7aa2f7; }
+      .row { opacity: 0; }
+      @keyframes appear {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+      @keyframes blink {
+        0%,49% { opacity: 1; }
+        50%,100% { opacity: 0; }
+      }
+      .r1  { animation: appear 0.01s linear 0.20s forwards; }
+      .r2  { animation: appear 0.01s linear 1.40s forwards; }
+      .r3  { animation: appear 0.01s linear 2.10s forwards; }
+      .r4  { animation: appear 0.01s linear 2.80s forwards; }
+      .r5  { animation: appear 0.01s linear 4.00s forwards; }
+      .r6  { animation: appear 0.01s linear 4.60s forwards; }
+      .r7  { animation: appear 0.01s linear 5.20s forwards; }
+      .r8  { animation: appear 0.01s linear 5.80s forwards; }
+      .r9  { animation: appear 0.01s linear 6.40s forwards; }
+      .r10 { animation: appear 0.01s linear 7.00s forwards; }
+      .r11 { animation: appear 0.01s linear 7.60s forwards; }
+      .r12 { animation: appear 0.01s linear 8.20s forwards; }
+      .r13 { animation: appear 0.01s linear 8.80s forwards; }
+      .blink { animation: blink 1s steps(1) infinite; }
+    </style>
+  </defs>
+
+  <rect width="820" height="470" rx="10" fill="url(#bg)"/>
+  <!-- title bar -->
+  <rect x="0" y="0" width="820" height="28" rx="10" fill="#1f2335"/>
+  <rect x="0" y="14" width="820" height="14" fill="#1f2335"/>
+  <circle cx="18" cy="14" r="6" fill="#f7768e"/>
+  <circle cx="38" cy="14" r="6" fill="#e0af68"/>
+  <circle cx="58" cy="14" r="6" fill="#9ece6a"/>
+  <text x="410" y="19" text-anchor="middle" class="dim">llm-grep — demo</text>
+
+  <!-- session -->
+  <g transform="translate(20,55)">
+    <!-- prompt 1 -->
+    <text y="0"  class="row r1"><tspan class="prompt">~/my-project ❯</tspan> <tspan class="cmd">llm-grep index .</tspan></text>
+    <text y="22" class="row r2"><tspan class="info">⠿ Indexing . with hash backend…</tspan></text>
+    <text y="44" class="row r3"><tspan class="ok">✓ Indexed</tspan> <tspan class="cmd">428 chunks</tspan> <tspan class="dim">→</tspan> <tspan class="path">.llm-grep</tspan> <tspan class="dim">(dim=256)</tspan></text>
+
+    <!-- prompt 2 -->
+    <text y="78" class="row r4"><tspan class="prompt">~/my-project ❯</tspan> <tspan class="cmd">llm-grep search</tspan> <tspan class="quote">"where do we hash user passwords?"</tspan></text>
+
+    <!-- table header -->
+    <text y="108" class="row r5 title">┌────────┬───────────────────────────────────┬─────────────────────────────────────────┐</text>
+    <text y="124" class="row r5"><tspan class="title">│ </tspan><tspan class="header">Score </tspan><tspan class="title">│ </tspan><tspan class="header">Location                         </tspan><tspan class="title">│ </tspan><tspan class="header">Preview                                </tspan><tspan class="title">│</tspan></text>
+    <text y="140" class="row r5 title">├────────┼───────────────────────────────────┼─────────────────────────────────────────┤</text>
+
+    <!-- row 1 -->
+    <text y="160" class="row r6"><tspan class="title">│ </tspan><tspan class="score">0.847</tspan><tspan class="title">  │ </tspan><tspan class="path">src/auth/passwords.py:14-42      </tspan><tspan class="title">│ </tspan><tspan class="cmd">def hash_password(raw: str) -> str:    </tspan><tspan class="title">│</tspan></text>
+    <text y="176" class="row r6"><tspan class="title">│        │                                   │ </tspan><tspan class="dim">    salt = secrets.token_bytes(16)     </tspan><tspan class="title">│</tspan></text>
+
+    <!-- row 2 -->
+    <text y="196" class="row r7"><tspan class="title">│ </tspan><tspan class="score">0.612</tspan><tspan class="title">  │ </tspan><tspan class="path">src/auth/login.py:88-110         </tspan><tspan class="title">│ </tspan><tspan class="cmd">def verify_credentials(u, pw):         </tspan><tspan class="title">│</tspan></text>
+    <text y="212" class="row r7"><tspan class="title">│        │                                   │ </tspan><tspan class="dim">    stored = repo.get_secret(u.id)     </tspan><tspan class="title">│</tspan></text>
+
+    <!-- row 3 -->
+    <text y="232" class="row r8"><tspan class="title">│ </tspan><tspan class="score">0.534</tspan><tspan class="title">  │ </tspan><tspan class="path">migrations/0007_creds.py:1-30    </tspan><tspan class="title">│ </tspan><tspan class="cmd">ALTER TABLE users ADD COLUMN          </tspan><tspan class="title">│</tspan></text>
+    <text y="248" class="row r8"><tspan class="title">│        │                                   │ </tspan><tspan class="dim">    password_hash TEXT NOT NULL;       </tspan><tspan class="title">│</tspan></text>
+
+    <!-- row 4 -->
+    <text y="268" class="row r9"><tspan class="title">│ </tspan><tspan class="score">0.421</tspan><tspan class="title">  │ </tspan><tspan class="path">tests/test_auth.py:22-58         </tspan><tspan class="title">│ </tspan><tspan class="cmd">def test_hash_is_deterministic():      </tspan><tspan class="title">│</tspan></text>
+    <text y="284" class="row r9"><tspan class="title">│        │                                   │ </tspan><tspan class="dim">    assert hash_password("x") ==       </tspan><tspan class="title">│</tspan></text>
+
+    <text y="304" class="row r10 title">└────────┴───────────────────────────────────┴─────────────────────────────────────────┘</text>
+
+    <!-- prompt 3 -->
+    <text y="338" class="row r11"><tspan class="prompt">~/my-project ❯</tspan> <tspan class="cmd">llm-grep search</tspan> <tspan class="quote">"the part that talks to stripe"</tspan> <tspan class="cmd">-k 2</tspan></text>
+    <text y="360" class="row r12"><tspan class="ok">✓ </tspan><tspan class="score">0.792 </tspan><tspan class="path">src/billing/stripe_client.py:1-40</tspan></text>
+    <text y="378" class="row r12"><tspan class="ok">✓ </tspan><tspan class="score">0.681 </tspan><tspan class="path">src/billing/webhooks.py:15-60</tspan></text>
+
+    <text y="400" class="row r13"><tspan class="prompt">~/my-project ❯</tspan> <tspan class="cursor blink">█</tspan></text>
+  </g>
+</svg>
