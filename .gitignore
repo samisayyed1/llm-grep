@@ -19,5 +19,4 @@ venv/
 .DS_Store
 .idea/
 .vscode/
-uv.lock
 .llm-grep/
